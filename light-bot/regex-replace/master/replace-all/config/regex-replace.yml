@@ -1,7 +1,7 @@
 # Workspace that is used for this operation. Most of time, this is done on local user home.
 workspace: regexreplace_master
 # git commit comment for the current task
-comment: 'upgrade maven-version to 2.25.3 from 2.25.2'
+comment: 'upgrade postgres to 42.7.15 from 42.7.14'
 # indicate if you want to skip checkout. yes if you know that all repositories are just checkout
 skip_checkout: false
 # indicate if you want to skip replace. yes if you have just run the replace first and this time you just want to checkin.
@@ -1877,10 +1877,6 @@ replace:
 #   old_value: 0.11.0
 #   new_value: 0.12.0
 
-# - glob: "{**/pom.xml,**/pom.xml.rocker.raw}"
-#   match: <version.jackson>\d*\.\d*\.\d*</version.jackson>
-#   old_value: 3.2.4
-#   new_value: 3.1.8
 
 # - glob: "{**/pom.xml,**/pom.xml.rocker.raw}"
 #   match: <version.json-schema-validator>\d*\.\d*\.\d*</version.json-schema-validator>
@@ -1922,7 +1918,17 @@ replace:
 #   old_value: 1.6.7
 #   new_value: 1.6.8
 
+# - glob: "{**/pom.xml,**/pom.xml.rocker.raw}"
+#   match: <versions.maven-version>\d*\.\d*\.\d*</versions.maven-version>
+#   old_value: "2.25.2"
+#   new_value: "2.25.3"
+
+# - glob: "{**/pom.xml,**/pom.xml.rocker.raw}"
+#   match: <version.jackson>\d*\.\d*\.\d*</version.jackson>
+#   old_value: 3.1.8
+#   new_value: 3.1.9
+
 - glob: "{**/pom.xml,**/pom.xml.rocker.raw}"
-  match: <versions.maven-version>\d*\.\d*\.\d*</versions.maven-version>
-  old_value: "2.25.2"
-  new_value: "2.25.3"
+  match: <version.postgres>\d*\.\d*\.\d*</version.postgres>
+  old_value: 42.7.14
+  new_value: 42.7.15
