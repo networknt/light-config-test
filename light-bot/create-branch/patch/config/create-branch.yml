@@ -8,7 +8,7 @@ branch: patch
 # If the new branch is created from a tag
 from_tag: true
 # The original tag to create a new branch if from_tag is true.
-tag: 2.1.37
+tag: 2.4.1
 # You can skip checkout if you are sure that the code in workspace are the latest and
 # you just want to repeat the create branch process due to some environmental issue before.
 skip_checkout: false
@@ -20,6 +20,7 @@ skip_push: false
 checkout:
   - branch: master
     repository:
+      - git@github.com:networknt/http-client.git
       - git@github.com:networknt/light-4j.git
       - git@github.com:networknt/json-overlay.git
       - git@github.com:networknt/openapi-parser.git
@@ -27,20 +28,16 @@ checkout:
       - git@github.com:networknt/light-graphql-4j.git
       - git@github.com:networknt/light-hybrid-4j.git
       - git@github.com:networknt/light-codegen.git
-      - git@github.com:networknt/light-kafka.git
+      - git@github.com:networknt/light-session-4j.git
       - git@github.com:networknt/light-spa-4j.git
-      - git@github.com:networknt/light-chaos-monkey.git
+      - git@github.com:networknt/yaml-rule-plugin.git
       - git@github.com:networknt/light-gateway.git
-      - git@github.com:networknt/http-sidecar.git
-      - git@github.com:lightapi/oauth-kafka.git
+      - git@github.com:networknt/light-kafka.git
+      - git@github.com:networknt/light-websocket-4j.git
+
       - git@github.com:networknt/light-aws-lambda.git
       - git@github.com:networknt/light-lambda-native.git
-      - git@github.com:lightapi/light-portal.git
-      - git@github.com:lightapi/event-exporter.git
-      - git@github.com:lightapi/event-importer.git
-      - git@github.com:networknt/light-session-4j.git
-      - git@github.com:networknt/kafka-sidecar.git
-      - git@github.com:networknt/openapi-petstore.git
-      - git@github.com:networknt/openapi-market.git
-      - git@github.com:networknt/graphql-petstore.git
-      - git@github.com:networknt/light-websocket-4j.git
+
+      - git@github.com:networknt/light-chaos-monkey.git
+      - git@github.com:networknt/http-sidecar.git
+      # - git@github.com:networknt/kafka-sidecar.git
