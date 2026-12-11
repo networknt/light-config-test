@@ -1,0 +1,80 @@
+# Workspace that is used for this operation. Most of time, this is done on local.
+workspace: releasesnapshot_2_x
+# release version that is used to generate changelog. This need to be changed every time
+version: 2.5.1-SNAPSHOT
+# github organization as the token is bound to the org in changelog generator. This
+# means that you can only release multiple repositories within the same org each time.
+organization: networknt
+# previous tag used to calculate how many commits in between in the git log
+prev_tag: 2.5.0
+# last number of pull requests retrieved from the GitHub. 100 minimum.
+last: 100
+# You can skip checkout if you are sure that the code in workspace are the latest and
+# you just want to repeat the release process due to some environmental issue before.
+skip_checkout: false
+# Install light-4j foundations locally before publishing the client snapshot.
+# Preparation runs even with skip_release: true; use skip_prepare for a retry.
+skip_prepare: false
+prepare:
+  - light-4j:
+      - mvn clean install -pl status,monad-result,config,client-config,cluster -am
+# skip change log generation
+skip_change_log: true
+# skip check in the generated changelog
+skip_checkin: true
+# You can skip the last release step so that you can double check the merged result.
+skip_release: false
+# skip upload release note to the github
+skip_release_note: true
+# skip deploy after the release
+skip_deploy: true
+# skip upload release assets
+skip_upload: true
+# clone and switch to develop branch / checkout and pull from develop branch
+checkout:
+  - branch: 2.x
+    repository:
+      - git@github.com:networknt/light-4j.git
+      - git@github.com:networknt/http-client.git
+      - git@github.com:networknt/json-overlay.git
+      - git@github.com:networknt/openapi-parser.git
+      - git@github.com:networknt/light-rest-4j.git
+      - git@github.com:networknt/light-graphql-4j.git
+      - git@github.com:networknt/light-hybrid-4j.git
+      - git@github.com:networknt/light-codegen.git
+      - git@github.com:networknt/light-session-4j.git
+      - git@github.com:networknt/light-kafka.git
+      - git@github.com:networknt/light-spa-4j.git
+      - git@github.com:networknt/yaml-rule-plugin.git
+      - git@github.com:networknt/light-chaos-monkey.git
+      - git@github.com:networknt/light-gateway.git
+      - git@github.com:networknt/http-sidecar.git
+      - git@github.com:networknt/light-aws-lambda.git
+      - git@github.com:networknt/light-lambda-native.git
+      - git@github.com:networknt/light-websocket-4j.git
+      - git@github.com:networknt/kafka-sidecar.git
+
+# generate changelog.md from github issues and check in
+# release to maven central
+# merge the changelog.md to develop branch
+# publish the release to github repository
+release:
+  - networknt/http-client
+  - networknt/light-4j
+  - networknt/json-overlay
+  - networknt/openapi-parser
+  - networknt/light-rest-4j
+  - networknt/light-graphql-4j
+  - networknt/light-hybrid-4j
+  - networknt/light-codegen
+  - networknt/light-session-4j
+  - networknt/light-kafka
+  - networknt/light-spa-4j
+  - networknt/yaml-rule-plugin
+  - networknt/light-aws-lambda
+  - networknt/light-lambda-native
+  - networknt/light-chaos-monkey
+  - networknt/light-websocket-4j
+  - networknt/light-gateway
+  - networknt/http-sidecar
+  - networknt/kafka-sidecar
